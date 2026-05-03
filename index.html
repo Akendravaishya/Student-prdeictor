@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Performance Predictor</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js" defer></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <div class="logo">
+          <span class="logo-icon">◈</span>
+          <span class="logo-text">GradeScope</span>
+        </div>
+        <p class="header-sub">Student Performance Predictor</p>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1 class="hero-title">Predict your <span class="accent">academic outcome</span></h1>
+      <p class="hero-desc">Adjust the sliders below based on your study habits, attendance, and lifestyle. Get an instant predicted grade and personalized recommendations.</p>
+    </div>
+  </section>
+
+  <main class="container main-layout">
+
+    <section class="inputs-panel" aria-label="Input factors">
+
+      <div class="panel-card">
+        <div class="panel-heading">
+          <span class="panel-icon">📚</span>
+          <h2>Academic factors</h2>
+        </div>
+
+        <div class="slider-group">
+          <label for="study">Study hours per week</label>
+          <div class="slider-row">
+            <input type="range" id="study" min="0" max="40" value="15" step="1" />
+            <output class="slider-val" id="studyVal">15h</output>
+          </div>
+        </div>
+
+        <div class="slider-group">
+          <label for="attend">Attendance rate</label>
+          <div class="slider-row">
+            <input type="range" id="attend" min="40" max="100" value="80" step="1" />
+            <output class="slider-val" id="attendVal">80%</output>
+          </div>
+        </div>
+
+        <div class="slider-group">
+          <label for="assign">Assignment completion</label>
+          <div class="slider-row">
+            <input type="range" id="assign" min="0" max="100" value="85" step="1" />
+            <output class="slider-val" id="assignVal">85%</output>
+          </div>
+        </div>
+
+        <div class="slider-group">
+          <label for="prev">Previous exam average <span class="label-hint">(out of 100)</span></label>
+          <div class="slider-row">
+            <input type="range" id="prev" min="0" max="100" value="70" step="1" />
+            <output class="slider-val" id="prevVal">70</output>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-heading">
+          <span class="panel-icon">🌙</span>
+          <h2>Lifestyle factors</h2>
+        </div>
+
+        <div class="slider-group">
+          <label for="sleep">Sleep hours per night</label>
+          <div class="slider-row">
+            <input type="range" id="sleep" min="3" max="10" value="7" step="0.5" />
+            <output class="slider-val" id="sleepVal">7h</output>
+          </div>
+        </div>
+
+        <div class="slider-group">
+          <label for="stress">Stress level <span class="label-hint">(1 = calm, 10 = very stressed)</span></label>
+          <div class="slider-row">
+            <input type="range" id="stress" min="1" max="10" value="4" step="1" />
+            <output class="slider-val" id="stressVal">4/10</output>
+          </div>
+        </div>
+
+        <div class="slider-group">
+          <label for="part">Class participation <span class="label-hint">(1–10)</span></label>
+          <div class="slider-row">
+            <input type="range" id="part" min="0" max="10" value="6" step="1" />
+            <output class="slider-val" id="partVal">6/10</output>
+          </div>
+        </div>
+
+        <div class="slider-group">
+          <label for="extra">Extra-curricular load <span class="label-hint">(1 = low, 10 = very high)</span></label>
+          <div class="slider-row">
+            <input type="range" id="extra" min="0" max="10" value="3" step="1" />
+            <output class="slider-val" id="extraVal">3/10</output>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="results-panel" aria-label="Prediction results">
+
+      <div class="score-grid">
+        <div class="score-card score-main">
+          <div class="score-label">Predicted score</div>
+          <div class="score-value" id="scoreDisplay">—</div>
+          <div class="score-sub">out of 100</div>
+        </div>
+        <div class="score-card">
+          <div class="score-label">Letter grade</div>
+          <div class="score-value grade-val" id="gradeDisplay">—</div>
+        </div>
+        <div class="score-card">
+          <div class="score-label">Percentile</div>
+          <div class="score-value" id="pctDisplay">—</div>
+        </div>
+        <div class="score-card">
+          <div class="score-label">Risk level</div>
+          <div class="score-value risk-val" id="riskDisplay">—</div>
+        </div>
+      </div>
+
+      <div class="meter-card">
+        <div class="meter-header">
+          <span>Performance meter</span>
+          <span id="meterLabel" class="meter-label-text">—</span>
+        </div>
+        <div class="meter-track" role="progressbar" aria-label="Performance meter" aria-valuemin="0" aria-valuemax="100" id="meterBar" aria-valuenow="0">
+          <div class="meter-fill" id="meterFill"></div>
+          <div class="meter-zones">
+            <span>F</span><span>D</span><span>C</span><span>B</span><span>A</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <h3 class="card-heading">Factor contribution</h3>
+        <div class="chart-wrap">
+          <canvas id="factorChart" role="img" aria-label="Bar chart showing factor contributions"></canvas>
+        </div>
+      </div>
+
+      <div class="tips-card">
+        <h3 class="card-heading">Personalized recommendations</h3>
+        <ul class="tips-list" id="tipsList" aria-live="polite"></ul>
+      </div>
+
+      <button class="reset-btn" id="resetBtn">↺ Reset to defaults</button>
+
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>GradeScope — Student Performance Predictor &nbsp;|&nbsp; Built with HTML, CSS &amp; JavaScript &nbsp;|&nbsp; Deploy free on <a href="https://pages.github.com" target="_blank" rel="noopener">GitHub Pages</a></p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
